@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>锂电笔记 – 老周的个人博客</title>
+<meta name="description" content="一个在锂电厂待了十二年的工艺工程师，写锂电池工艺、设备选型、产线踩坑和那些没人愿意写进复盘报告的事。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230e9f6e'/><text x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='white' text-anchor='middle'>Li</text></svg>" />
+<link rel="stylesheet" href="assets/style.css" />
+<script>
+  try {
+    var t = localStorage.getItem("lifab-theme");
+    if (t) document.documentElement.setAttribute("data-theme", t);
+    else if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.setAttribute("data-theme", "dark");
+  } catch (e) {}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">Li</span>
+      <span class="brand-text"><strong>锂电笔记</strong><em>老周的个人博客</em></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html" class="active">首页</a>
+      <a href="knowledge-base.html">知识库 – 疑难解答</a>
+      <a href="donate.html">捐赠 / 打赏</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-trigger" data-search-open aria-label="搜索">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span>搜索</span><span class="kbd">Ctrl K</span>
+      </button>
+      <button class="icon-btn" data-theme-toggle aria-label="切换深浅色">
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap blog-main">
+  <div class="blog-layout">
+    <main>
+
+      <!-- 置顶 -->
+      <div class="pin-top">
+        <div>
+          <span class="flag">置顶</span>
+          <h2><a href="equipment.html">2026 锂电设备选型速查表 v2.1（附 Excel 模板）</a></h2>
+          <p class="pin-meta">版本 <b>v2.1</b> 更新于 <b>2026 年 12 月 1 日</b> · 设备选型</p>
+          <p class="desc">把涂布、辊压、分切、卷绕、叠片、焊接、注液、化成分容的关键指标、主流机型价位和 GWh→台数换算做成一张表。改了两年，这次终于敢说能用了。</p>
+        </div>
+        <div class="pin-act">
+          <a class="btn btn-primary" href="equipment.html#matrix">下载 v2.1</a>
+          <a class="btn btn-light" href="equipment.html#changelog">更新日志 →</a>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-bottom:0">
+        <h2>最新文章</h2>
+        <span class="rule"></span>
+      </div>
+
+      <article class="entry">
+        <div class="entry-meta">
+          <time>2026 年 12 月 3 日</time><span class="sep">·</span>
+          <a href="#">设备选型</a><span class="sep">·</span>
+          <a class="cmt" href="article.html#comments">46 条评论</a>
+        </div>
+        <h2><a href="article.html">涂布机选型：面密度 ±1% 背后是 8 项参数在打架</a></h2>
+        <a class="entry-figure" href="article.html"><img src="assets/img/coating.svg" alt="挤压涂布与烘箱示意" /></a>
+        <p>面密度精度从来不是模头一家的事。浆料黏度漂移、供料泵脉动、走带张力、烘箱风压，甚至背辊的圆跳动，都能把它从 ±1% 拖到 ±2.5%。</p>
+        <p>这篇写了我实际比价时用的 12 条合同指标，还有三家挤压模头的对比口径——国产模头均匀性确实差半档，但修磨周期短一个数量级，对多规格产线反而更划算。</p>
+        <p class="cont">… <a href="article.html">继续阅读 →</a></p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta">
+          <time>2026 年 11 月 26 日</time><span class="sep">·</span>
+          <a href="#">前段工艺</a><span class="sep">·</span>
+          <a class="cmt" href="#">28 条评论</a>
+        </div>
+        <h2><a href="article.html#sec-calender">辊压机怎么选：压实密度、热辊压与极片反弹的三条线</a></h2>
+        <a class="entry-figure" href="article.html#sec-calender"><img src="assets/img/calender.svg" alt="辊压机结构示意" /></a>
+        <p>压实密度每提高 0.05 g/cm³，能量密度涨一点，浸润性掉一截。冷辊压够不够、热辊压要不要上、辊面中高怎么给——用三条曲线把这件事说清楚。</p>
+        <p>顺便说个反常识的结论：压实密度的上限由材料体系决定，不是设备给的。过压换来的不是性能，是析锂。</p>
+        <p class="cont">… <a href="article.html#sec-calender">继续阅读 →</a></p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta">
+          <time>2026 年 11 月 18 日</time><span class="sep">·</span>
+          <a href="#">中段装配</a><span class="sep">·</span>
+          <a class="cmt" href="#">63 条评论</a>
+        </div>
+        <h2><a href="article.html#sec-stack">叠片还是卷绕：方形、大圆柱、软包的三条设备路线</a></h2>
+        <a class="entry-figure" href="article.html#sec-stack"><img src="assets/img/stacking.svg" alt="叠片结构示意" /></a>
+        <p>卷绕的对齐度好做、叠片的能量密度高，但真正的分水岭不是精度，是「换型时间」和「极片利用率」。</p>
+        <p>按 4680 大圆柱、方形铝壳、软包三条路线，算一遍设备投资、占地、良率与爬坡周期。算完你会发现，多规格共线时卷绕的换型优势，比叠片的能量密度优势值钱得多。</p>
+        <p class="cont">… <a href="article.html#sec-stack">继续阅读 →</a></p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta">
+          <time>2026 年 11 月 9 日</time><span class="sep">·</span>
+          <a href="#">中段装配</a><span class="sep">·</span>
+          <a class="cmt" href="#">35 条评论</a>
+        </div>
+        <h2><a href="article.html">注液与露点：-40℃ 只是入场券，真正难的是水分迁移</a></h2>
+        <a class="entry-figure" href="article.html"><img src="assets/img/formation.svg" alt="化成曲线示意" /></a>
+        <p>露点达标不等于水分达标。电芯内部的水分靠扩散慢慢跑出来，搁置时间、真空度、注液量、封口方式都会改变最终的水含量分布。</p>
+        <p>我们曾经把露点压到 -45℃ 还是批量超水分，最后查出来是出炉到注液的暴露时间没管。这篇给了注液工位的四道水分关口。</p>
+        <p class="cont">… <a href="article.html">继续阅读 →</a></p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta">
+          <time>2026 年 10 月 30 日</time><span class="sep">·</span>
+          <a href="#">后段化成</a><span class="sep">·</span>
+          <a class="cmt" href="#">19 条评论</a>
+        </div>
+        <h2><a href="article.html">化成分容：化成曲线与分容柜通道数的经济账</a></h2>
+        <p>化成柜的通道数不是越多越好。按 0.05C 化成 20 小时、后段设备占整线投资 25%–30% 来算，通道配置、并联方案和分容档位划分决定了后段是瓶颈还是缓冲。</p>
+        <p>很多人把后段当成本中心，其实它是整线唯一可以「用时间换良率」的地方——压缩老化时间省下的钱，最后都会变成售后索赔。</p>
+        <p class="cont">… <a href="article.html">继续阅读 →</a></p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta">
+          <time>2026 年 10 月 21 日</time><span class="sep">·</span>
+          <a href="#">工厂与合规</a><span class="sep">·</span>
+          <a class="cmt" href="#">41 条评论</a>
+        </div>
+        <h2><a href="standards.html">NMP 回收：涂布烘箱的能耗账与合规账</a></h2>
+        <p>涂布烘箱是整线最大的电老虎，NMP 回收率决定的不只是成本还有环评。回收率 99% 与 95% 的差别，在 10 GWh 产线上是每年五百万的溶剂费，和一条整改通知书。</p>
+        <p>顺带把粉尘防爆、电解液 HF、露点控制这几条红线一起整理了，放在「标准与安全」专题里。</p>
+        <p class="cont">… <a href="standards.html">继续阅读 →</a></p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta">
+          <time>2026 年 10 月 12 日</time><span class="sep">·</span>
+          <a href="#">踩坑记录</a><span class="sep">·</span>
+          <a class="cmt" href="#">128 条评论</a>
+        </div>
+        <h2><a href="article.html">一条 10GWh 线爬坡 90 天，我踩的 7 个坑</a></h2>
+        <p>第一个坑：用平均面密度验收涂布机。第二个：把烘箱当配角。第三个：只谈单机良率，不谈整线连乘……</p>
+        <p>这篇写得很具体，包括当时是谁拍的板、错了多久才发现、最后赔了多少钱。写的时候删掉了一些更刺激的细节，你懂的。</p>
+        <p class="cont">… <a href="article.html">继续阅读 →</a></p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta">
+          <time>2026 年 9 月 28 日</time><span class="sep">·</span>
+          <a href="#">随笔</a><span class="sep">·</span>
+          <a class="cmt" href="#">22 条评论</a>
+        </div>
+        <h2><a href="article.html">干了十二年工艺，我为什么开始写博客</a></h2>
+        <p>因为同一个问题，我在三家公司被问过至少二十遍：涂布面密度为什么稳不住。</p>
+        <p>行业里不缺资料，缺的是「有人替你把数字核对过一遍」。这个博客就是干这个的——参数给区间不给口号，选型给对比不给结论。</p>
+        <p class="cont">… <a href="article.html">继续阅读 →</a></p>
+      </article>
+
+      <nav class="pager" aria-label="分页">
+        <span class="is-current">1</span>
+        <a href="#">2</a><a href="#">3</a>
+        <span>…</span>
+        <a href="#">6</a>
+        <a class="next" href="#">下一页 →</a>
+      </nav>
+
+    </main>
+
+    <aside class="sidebar">
+
+      <div class="side-card">
+        <h3>搜索</h3>
+        <form class="side-search" onsubmit="return false">
+          <input type="search" placeholder="搜点什么，比如「涂布」" data-search-open />
+          <button type="button" data-search-open aria-label="搜索">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          </button>
+        </form>
+      </div>
+
+      <div class="side-card">
+        <h3>近期文章</h3>
+        <ul class="side-list">
+          <li><a href="article.html"><span class="rank">01</span><span>涂布机选型：面密度 ±1% 背后是 8 项参数在打架</span></a></li>
+          <li><a href="article.html#sec-calender"><span class="rank">02</span><span>辊压机怎么选：压实密度、热辊压与极片反弹</span></a></li>
+          <li><a href="article.html#sec-stack"><span class="rank">03</span><span>叠片还是卷绕：三条设备路线</span></a></li>
+          <li><a href="article.html"><span class="rank">04</span><span>注液与露点：-40℃ 只是入场券</span></a></li>
+          <li><a href="article.html"><span class="rank">05</span><span>化成分容：通道数的经济账</span></a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h3>近期评论</h3>
+        <ul class="recent-comments">
+          <li><b>阿杰</b> 发表在《<a href="article.html">涂布机选型：面密度 ±1% 背后是 8 项参数在打架</a>》</li>
+          <li><b>老周</b> 发表在《<a href="article.html#sec-stack">叠片还是卷绕</a>》</li>
+          <li><b>产线老王</b> 发表在《<a href="article.html">注液与露点</a>》</li>
+          <li><b>电池小刘</b> 发表在《<a href="standards.html">NMP 回收</a>》</li>
+          <li><b>匿名</b> 发表在《<a href="article.html">爬坡 90 天，我踩的 7 个坑</a>》</li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h3>归档</h3>
+        <select class="archive-select" aria-label="按月归档">
+          <option>选择月份</option>
+          <option>2026 年 12 月 (1)</option>
+          <option>2026 年 11 月 (3)</option>
+          <option>2026 年 10 月 (4)</option>
+          <option>2026 年 9 月 (2)</option>
+          <option>2026 年 8 月 (2)</option>
+          <option>2026 年 6 月 (1)</option>
+          <option>2026 年 3 月 (1)</option>
+          <option>2025 年 12 月 (2)</option>
+          <option>2025 年 9 月 (1)</option>
+          <option>2025 年 5 月 (1)</option>
+          <option>2024 年 11 月 (2)</option>
+          <option>2024 年 7 月 (1)</option>
+          <option>2023 年 10 月 (1)</option>
+        </select>
+      </div>
+
+      <div class="side-card">
+        <h3>专题</h3>
+        <ul class="nav-list">
+          <li><a href="equipment.html">设备选型总纲 <span class="n">专题</span></a></li>
+          <li><a href="equipment.html#calc">产能测算器 <span class="n">工具</span></a></li>
+          <li><a href="equipment.html#matrix">选型对照表 <span class="n">表格</span></a></li>
+          <li><a href="knowledge.html#params">参数速查 <span class="n">186 项</span></a></li>
+          <li><a href="standards.html">标准与安全 <span class="n">红线</span></a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h3>友情链接</h3>
+        <ul class="links-list">
+          <li><a href="#">高工锂电</a></li>
+          <li><a href="#">电池中国</a></li>
+          <li><a href="#">起点锂电</a></li>
+          <li><a href="#">老李的工艺笔记</a></li>
+          <li><a href="#">设备选型手册（GitHub）</a></li>
+        </ul>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark">Li</span>
+        <div>
+          <b>锂电笔记</b>
+          <p>老周，锂电工艺工程师，干了十二年。做过前段涂布、跑过中段装配、也替甲方写过设备技术协议。这里记的都是项目里真遇到过的事。</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>分类</h4>
+        <a href="#">前段工艺</a>
+        <a href="#">中段装配</a>
+        <a href="#">后段化成</a>
+        <a href="#">设备选型</a>
+        <a href="#">踩坑记录</a>
+        <a href="#">随笔</a>
+      </div>
+      <div class="footer-col">
+        <h4>本站</h4>
+        <a href="knowledge-base.html">知识库 – 疑难解答</a>
+        <a href="donate.html">捐赠 / 打赏</a>
+        <a href="index.html#about">关于我</a>
+        <a href="#">引用与免责</a>
+      </div>
+      <div class="footer-col">
+        <h4>工具</h4>
+        <a href="equipment.html#calc">产能测算器</a>
+        <a href="equipment.html#matrix">选型对照表</a>
+        <a href="knowledge.html#params">参数速查</a>
+        <a href="standards.html">标准与安全</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 锂电笔记 · 老周. 内容以 CC BY-NC-SA 4.0 授权，转载请先联系。</span>
+      <span>本站参数为行业公开区间与个人实践统计，具体项目请以设备厂实测与产线验证为准。</span>
+    </div>
+  </div>
+</footer>
+
+<section id="about" class="wrap" style="padding:0 24px 56px">
+  <div class="author-card" style="margin-top:0">
+    <span class="author-avatar">周</span>
+    <div>
+      <b>关于我</b>
+      <p>2014 年入行，先在涂布段做了四年工艺，后来转到产线规划，给三条线做过设备选型。现在在一家电池厂做工艺负责人。<br />
+      写博客不为流量，纯粹是同一个问题被问太多次了。有不同意见欢迎在评论区怼我，尤其是数字上的。</p>
+    </div>
+  </div>
+</section>
+
+<div class="search-overlay" role="dialog" aria-label="站内搜索">
+  <div class="search-box">
+    <div class="search-input">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" placeholder="搜索工序、参数、设备……" />
+      <span class="search-hint">ESC 关闭</span>
+    </div>
+    <div class="search-results"></div>
+  </div>
+</div>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>

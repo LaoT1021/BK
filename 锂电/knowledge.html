@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>工艺知识库 — 32 道工序的参数与根因 | 锂电工坊 LiFab</title>
+<meta name="description" content="锂电前段、中段、后段全流程工序拆解：关键参数区间、典型设备、常见缺陷与工程要点，附 186 项参数速查表与 48 类缺陷图谱。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230e9f6e'/><text x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='white' text-anchor='middle'>Li</text></svg>" />
+<link rel="stylesheet" href="assets/style.css" />
+<script>
+  try {
+    var t = localStorage.getItem("lifab-theme");
+    if (t) document.documentElement.setAttribute("data-theme", t);
+    else if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.setAttribute("data-theme", "dark");
+  } catch (e) {}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">Li</span>
+      <span class="brand-text"><strong>锂电笔记</strong><em>老周的个人博客</em></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="knowledge-base.html">知识库 – 疑难解答</a>
+      <a href="donate.html">捐赠 / 打赏</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-trigger" data-search-open aria-label="搜索">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span>搜索</span><span class="kbd">Ctrl K</span>
+      </button>
+      <button class="icon-btn" data-theme-toggle aria-label="切换深浅色">
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap page-head">
+  <div class="crumb"><a href="index.html">首页</a><span>/</span>工艺知识库</div>
+  <h1>工艺知识库：每一道工序的参数、根因与判断依据</h1>
+  <p>按前段 / 中段 / 后段拆到 32 道工序。每道工序给出典型设备、关键参数区间、常见缺陷与一句工程要点——参数都是行业公开区间与实践统计，具体项目请以设备厂实测和产线验证为准。</p>
+  <div class="head-tags">
+    <a class="tag" href="#front">前段 · 电极制造</a>
+    <a class="tag" href="#mid">中段 · 电芯装配</a>
+    <a class="tag" href="#back">后段 · 化成检测</a>
+    <a class="tag" href="#params">参数速查</a>
+    <a class="tag" href="#defects">缺陷图谱</a>
+  </div>
+</div>
+
+<div class="subnav">
+  <div class="wrap subnav-inner">
+    <a href="#front" class="is-on">01 前段 · 电极制造</a>
+    <a href="#mid">02 中段 · 电芯装配</a>
+    <a href="#back">03 后段 · 化成检测</a>
+    <a href="#pack">04 模组 PACK</a>
+    <a href="#params">参数速查</a>
+    <a href="#defects">缺陷图谱</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ============ 前段 ============ -->
+  <section id="front">
+    <div class="stage-intro">
+      <div>
+        <h2>前段 · 电极制造<span class="en">Electrode Manufacturing</span></h2>
+        <p>前段决定电芯的 70% 性能上限：面密度定容量、压实密度定能量密度与倍率、毛刺定安全。设备投资占整线的 30%–35%，但工艺窗口最窄，也是最容易在爬坡期把良率卡住的一段。</p>
+      </div>
+      <span class="stage-count">收录 11 道 · 核心 6 道</span>
+    </div>
+
+    <div class="step-grid">
+      <article class="step-card reveal">
+        <header><span class="step-no">01</span><h3>匀浆<em>MIXING</em></h3></header>
+        <dl class="kv">
+          <dt>典型设备</dt><dd>双行星搅拌机 / 高速分散机 / 连续式匀浆</dd>
+          <dt>固含量</dt><dd>正极 68–72% · 负极 45–50%</dd>
+          <dt>粘度</dt><dd>正极 4000–8000 mPa·s</dd>
+          <dt>线速度</dt><dd>12–18 m/s（分散盘）</dd>
+          <dt>真空度</dt><dd>≤ -90 kPa · 料温 ≤ 45 ℃</dd>
+        </dl>
+        <p class="step-foot"><b>常见缺陷：</b>团聚颗粒、浆料分层、金属异物<br /><b>要点：</b>加料顺序比搅拌时间更影响一致性，先干混再润湿，导电剂要先分散到没有“鱼眼”。</p>
+      </article>
+
+      <article class="step-card reveal">
+        <header><span class="step-no">02</span><h3>涂布<em>COATING</em></h3></header>
+        <dl class="kv">
+          <dt>典型设备</dt><dd>挤压式涂布机 / 转移式 / 微凹版</dd>
+          <dt>面密度</dt><dd>偏差 ±1.0–1.5%（双面）</dd>
+          <dt>速度</dt><dd>30–80 m/min</dd>
+          <dt>干膜厚</dt><dd>60–90 μm（单面）</dd>
+          <dt>烘箱</dt><dd>三段 85 / 105 / 115 ℃</dd>
+          <dt>张力</dt><dd>15–40 N · 走带偏差 ≤0.3 mm</dd>
+        </dl>
+        <p class="step-foot"><b>常见缺陷：</b>厚边、纵向条纹、气泡、掉料、开裂<br /><b>要点：</b>面密度精度是模头、供料泵脉动、张力波动、烘箱风压的乘积——只盯模头一定会失望。</p>
+      </article>
+
+      <article class="step-card reveal">
+        <header><span class="step-no">03</span><h3>辊压<em>CALENDERING</em></h3></header>
+        <dl class="kv">
+          <dt>典型设备</dt><dd>双辊辊压机 / 热辊压机</dd>
+          <dt>压实密度</dt><dd>正极 3.3–3.6 g/cm³ · 负极 1.5–1.7 g/cm³</dd>
+          <dt>线压力</dt><dd>15–45 t/cm</dd>
+          <dt>辊温</dt><dd>冷辊常温 · 热辊 60–120 ℃</dd>
+          <dt>厚度公差</dt><dd>±2 μm · 反弹率 ≤2%</dd>
+        </dl>
+        <p class="step-foot"><b>常见缺陷：</b>断带、褶皱、压实不均、粘辊<br /><b>要点：</b>压实密度的上限由材料体系决定，不是设备给的。过压换来的是浸润性下降和析锂风险。</p>
+      </article>
+
+      <article class="step-card reveal">
+        <header><span class="step-no">04</span><h3>分切<em>SLITTING</em></h3></header>
+        <dl class="kv">
+          <dt>典型设备</dt><dd>圆盘分切机 / 激光分切</dd>
+          <dt>速度</dt><dd>60–120 m/min</dd>
+          <dt>分切精度</dt><dd>±0.1 mm</dd>
+          <dt>毛刺</dt><dd>≤15 μm（极片边缘）</dd>
+          <dt>张力</dt><dd>8–25 N</dd>
+        </dl>
+        <p class="step-foot"><b>常见缺陷：</b>毛刺超标、波浪边、掉粉<br /><b>要点：</b>毛刺是内短路的第一来源。刀具寿命按“切了多少米”管理，不是按“用了多少天”。</p>
+      </article>
+
+      <article class="step-card reveal">
+        <header><span class="step-no">05</span><h3>模切<em>DIE CUTTING</em></h3></header>
+        <dl class="kv">
+          <dt>典型设备</dt><dd>五金模切 / 激光模切</dd>
+          <dt>尺寸公差</dt><dd>±0.15 mm</dd>
+          <dt>极耳位置</dt><dd>±0.2 mm</dd>
+          <dt>速度</dt><dd>30–60 次/min</dd>
+        </dl>
+        <p class="step-foot"><b>常见缺陷：</b>极耳毛刺、塌边、尺寸超差<br /><b>要点：</b>多规格小批量选激光（无模具费），单规格大批量选五金模（单件成本低）。</p>
+      </article>
+
+      <article class="step-card reveal">
+        <header><span class="step-no">06</span><h3>极耳成型<em>TAB FORMING</em></h3></header>
+        <dl class="kv">
+          <dt>典型设备</dt><dd>超声波焊接机 / 极耳成型机</dd>
+          <dt>焊接拉力</dt><dd>≥30 N（按极耳宽度折算）</dd>
+          <dt>接触电阻</dt><dd>≤0.5 mΩ</dd>
+          <dt>焊头压力</dt><dd>0.3–0.6 MPa</dd>
+        </dl>
+        <p class="step-foot"><b>常见缺陷：</b>虚焊、焊穿、极耳撕裂<br /><b>要点：</b>能量、压力、时间三个参数必须一起做 DOE，单参数调不出稳定窗口。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 中段 ============ -->
+  <section id="mid">
+    <div class="stage-intro">
+      <div>
+        <h2>中段 · 电芯装配<span class="en">Cell Assembly</span></h2>
+        <p>中段是“精度换安全”的一段：对齐度、焊接气密性、注液水分，任何一项超差都不会在出厂检测里立刻暴露，而是在客户端以自放电或鼓胀的形式出现。这一段也是最考验设备一致性的。</p>
+      </div>
+      <span class="stage-count">收录 12 道 · 核心 7 道</span>
+    </div>
+
+    <div class="step-grid">
+      <article class="step-card reveal">
+        <header><span class="step-no">07</span><h3>卷绕<em>WINDING</em></h3></header>
+        <dl class="kv">
+          <dt>典型设备</dt><dd>方形卷绕机 / 圆柱卷绕机</dd>
+          <dt>对齐度</dt><dd>±0.3–0.5 mm</dd>
+          <dt>卷绕张力</dt><dd>5–20 N（极片）· 0.5–2 N（隔膜）</dd>
+          <dt>线速度</dt><dd>3–8 m/s</dd>
+        </dl>
+        <p class="step-foot"><b>常见缺陷：</b>对齐超差、褶皱、S 形变形<br /><b>要点：</b>卷绕对齐靠张力闭环，不靠纠偏传感器堆数量；锥度控制不好，后段入壳一定刮伤。</p>
+      </article>
+
+      <article class="step-card reveal">
+        <header><span class="step-no">08</span><h3>叠片<em>STACKING</em></h3></header>
+        <dl class="kv">
+          <dt>典型设备</dt><dd>Z 字形叠片机 / 切叠一体机 / 热复合叠片</dd>
+          <dt>叠片精度</dt><dd>±0.2 mm（X/Y）</dd>
+          <dt>节拍</dt><dd>0.3–0.6 s/片</dd>
+          <dt>隔膜张力</dt><dd>0.3–1 N</dd>
+        </dl>
+        <p class="step-foot"><b>常见缺陷：</b>错位、隔膜褶皱、掉片<br /><b>要点：</b>叠片的瓶颈永远在“定位 + 张力”，不在机械手速度；切叠一体省的是物流，不是精度。</p>
+      </article>
+
+      <article class="step-card reveal">
+        <header><span class="step-no">09</span><h3>入壳<em>INSERTION</em></h3></header>
+        <dl class="kv">
+          <dt>典型设备</dt><dd>入壳机 / 整形入壳一体机</dd>
+          <dt>入壳力</dt><dd>≤200 N（超限即判隔膜风险）</dd>
+          <dt>壳口变形</dt><dd>≤0.1 mm</dd>
+        </dl>
+        <p class="step-foot"><b>常见缺陷：</b>刮伤、隔膜破损、极耳压伤<br /><b>要点：</b>入壳力是最好的过程监控点——力突然上升，通常是电芯尺寸或隔膜包覆出了问题。</p>
+      </article>
+
+      <article class="step-card reveal">
+        <header><span class="step-no">10</span><h3>焊接<em>WELDING</em></h3></header>
+        <dl class="kv">
+          <dt>典型设备</dt><dd>激光焊接机 / 超声波焊接 / 电阻焊</dd>
+          <dt>激光功率</dt><dd>200–600 W（顶盖 / 极耳）</dd>
+          <dt>气密性</dt><dd>≤1×10⁻⁸ Pa·m³/s</dd>
+          <dt>熔深</dt><dd>按壳体厚度 60%–80%</dd>
+        </dl>
+        <p class="step-foot"><b>常见缺陷：</b>气孔、虚焊、焊穿、飞溅<br /><b>要点：</b>顶盖焊的气密性是终身问题，漏率要在线 100% 检，不能抽检。</p>
+      </article>
+
+      <article class="step-card reveal">
+        <header><span class="step-no">11</span><h3>真空干燥<em>VACUUM DRYING</em></h3></header>
+        <dl class="kv">
+          <dt>典型设备</dt><dd>真空烘箱 / 隧道式连续干燥</dd>
+          <dt>真空度</dt><dd>≤100 Pa</dd>
+          <dt>温度</dt><dd>85–105 ℃</dd>
+          <dt>时间</dt><dd>12–24 h</dd>
+          <dt>水分</dt><dd>≤200 ppm（注液前）</dd>
+        </dl>
+        <p class="step-foot"><b>常见缺陷：</b>水分超标、极片氧化、隔膜收缩<br /><b>要点：</b>干燥结束到注液开始的暴露时间必须纳入 SOP，暴露 1 小时能吃掉一半的烘干效果。</p>
+      </article>
+
+      <article class="step-card reveal">
+        <header><span class="step-no">12</span><h3>注液<em>FILLING</em></h3></header>
+        <dl class="kv">
+          <dt>典型设备</dt><dd>真空注液机 / 常压注液机</dd>
+          <dt>露点</dt><dd>≤ -40 ℃（注液区）</dd>
+          <dt>注液量</dt><dd>偏差 ±1%</dd>
+          <dt>真空度</dt><dd>≤ -95 kPa</dd>
+        </dl>
+        <p class="step-foot"><b>常见缺陷：</b>注液不足、气泡残留、喷液污染<br /><b>要点：</b>露点达标 ≠ 水分达标。电芯内部水分靠扩散跑出来，搁置与真空循环的设计比露点数字更关键。</p>
+      </article>
+
+      <article class="step-card reveal">
+        <header><span class="step-no">13</span><h3>封口<em>SEALING</em></h3></header>
+        <dl class="kv">
+          <dt>典型设备</dt><dd>激光封口机 / 机械封口机</dd>
+          <dt>气密性</dt><dd>≤1×10⁻⁹ Pa·m³/s</dd>
+          <dt>封口温度</dt><dd>软包 150–180 ℃（含胶层）</dd>
+        </dl>
+        <p class="step-foot"><b>常见缺陷：</b>漏液、封口夹杂、封边褶皱<br /><b>要点：</b>封口区洁净度直接决定漏液率，注液后到封口的工位要正压保护。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 后段 ============ -->
+  <section id="back">
+    <div class="stage-intro">
+      <div>
+        <h2>后段 · 化成检测<span class="en">Formation &amp; Grading</span></h2>
+        <p>后段是“时间换质量”的一段：化成建 SEI、老化筛微短路、分容定档位。设备投资占 25%–30%，但占地和电费占比更高——因为它是整线里唯一按“小时”而不是按“秒”走的工序。</p>
+      </div>
+      <span class="stage-count">收录 9 道 · 核心 5 道</span>
+    </div>
+
+    <div class="step-grid">
+      <article class="step-card reveal">
+        <header><span class="step-no">14</span><h3>化成<em>FORMATION</em></h3></header>
+        <dl class="kv">
+          <dt>典型设备</dt><dd>化成柜 / 负压化成设备</dd>
+          <dt>电流</dt><dd>0.02–0.1 C（分段）</dd>
+          <dt>温度</dt><dd>45 ± 3 ℃</dd>
+          <dt>时间</dt><dd>8–24 h</dd>
+          <dt>负压</dt><dd>-30 ~ -60 kPa</dd>
+        </dl>
+        <p class="step-foot"><b>常见缺陷：</b>SEI 不均、胀气、析锂<br /><b>要点：</b>化成电流要分段，前段越小 SEI 越致密；负压化成解决的是“气体排不出去”，不是“化成更快”。</p>
+      </article>
+
+      <article class="step-card reveal">
+        <header><span class="step-no">15</span><h3>分容<em>GRADING</em></h3></header>
+        <dl class="kv">
+          <dt>典型设备</dt><dd>分容柜 / 自动化分容线</dd>
+          <dt>电流</dt><dd>0.2–0.5 C</dd>
+          <dt>容量分档</dt><dd>档差 ≤1%</dd>
+          <dt>电压精度</dt><dd>±1 mV</dd>
+        </dl>
+        <p class="step-foot"><b>常见缺陷：</b>容量误判、档位混淆<br /><b>要点：</b>通道数按“后段节拍”配，不是按产能配；通道配多了是闲置资产，配少了整线堵在这里。</p>
+      </article>
+
+      <article class="step-card reveal">
+        <header><span class="step-no">16</span><h3>老化<em>AGING</em></h3></header>
+        <dl class="kv">
+          <dt>典型设备</dt><dd>老化房 / 高温老化柜</dd>
+          <dt>温度</dt><dd>25 ± 2 ℃ · 高温 45 ℃</dd>
+          <dt>时间</dt><dd>7–14 天（常温）</dd>
+          <dt>判据</dt><dd>自放电 ≤3%/月</dd>
+        </dl>
+        <p class="step-foot"><b>常见缺陷：</b>自放电超标、微短路、电压跳水<br /><b>要点：</b>老化是筛微短路唯一有效的手段，压时间换产能，等于把不良品交给客户筛。</p>
+      </article>
+
+      <article class="step-card reveal">
+        <header><span class="step-no">17</span><h3>OCV / DCIR 测试<em>TESTING</em></h3></header>
+        <dl class="kv">
+          <dt>典型设备</dt><dd>OCV 测试机 / 内阻测试仪</dd>
+          <dt>OCV 精度</dt><dd>±0.1 mV</dd>
+          <dt>DCIR</dt><dd>10 s 脉冲 · 偏差 ±3%</dd>
+          <dt>节拍</dt><dd>1–3 s/只</dd>
+        </dl>
+        <p class="step-foot"><b>常见缺陷：</b>误判、接触不良导致的数据漂移<br /><b>要点：</b>OCV 的绝对值没意义，ΔOCV（搁置前后差）才是筛自放电的核心指标。</p>
+      </article>
+
+      <article class="step-card reveal">
+        <header><span class="step-no">18</span><h3>检测与分选<em>INSPECTION</em></h3></header>
+        <dl class="kv">
+          <dt>典型设备</dt><dd>X-Ray 检测机 / 外观检测 / 分选机</dd>
+          <dt>对齐检测</dt><dd>精度 0.05 mm</dd>
+          <dt>分选档差</dt><dd>≤2 mV · 容量 ≤1%</dd>
+          <dt>速度</dt><dd>60–120 只/min</dd>
+        </dl>
+        <p class="step-foot"><b>常见缺陷：</b>内部错位、异物、外观划伤漏检<br /><b>要点：</b>X-Ray 要放在卷绕/叠片之后而不是分容之后——越早发现错位，损失越小。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 模组 PACK ============ -->
+  <section id="pack">
+    <div class="stage-intro">
+      <div>
+        <h2>模组 PACK · 系统集成<span class="en">Module &amp; Pack</span></h2>
+        <p>电芯做得再好，配组配错也白搭。这一段的第一性原理是「一致性」：分选精度、焊接可靠性、气密与绝缘，四项决定电池包的实际寿命与安全边界。CTP/CTC 之后，这一段还承担了结构件集成。</p>
+      </div>
+      <span class="stage-count">收录 6 道 · 核心 3 道</span>
+    </div>
+
+    <div class="step-grid">
+      <article class="step-card reveal">
+        <header><span class="step-no">19</span><h3>配组<em>SORTING</em></h3></header>
+        <dl class="kv">
+          <dt>典型设备</dt><dd>分选机 / 自动化配组线</dd>
+          <dt>压差</dt><dd>≤ 10–20 mV</dd>
+          <dt>内阻差</dt><dd>≤ 5–10%</dd>
+          <dt>容量差</dt><dd>≤ 1–2%</dd>
+        </dl>
+        <p class="step-foot"><b>常见缺陷：</b>配组不一致、后期单只提前衰减<br /><b>要点：</b>压差 20 mV 是底线而不是目标。配组精度不够，BMS 只能靠过度均衡兜底，最终表现为「木桶效应」。</p>
+      </article>
+
+      <article class="step-card reveal">
+        <header><span class="step-no">20</span><h3>堆叠与汇流排焊接<em>WELDING</em></h3></header>
+        <dl class="kv">
+          <dt>典型设备</dt><dd>模组装配线 / 激光焊接机</dd>
+          <dt>熔深</dt><dd>按金相标准，100% 视觉检测</dd>
+          <dt>拧紧扭矩</dt><dd>±5%（M6 约 8–12 N·m）</dd>
+          <dt>焊后检测</dt><dd>视觉 + 接触电阻</dd>
+        </dl>
+        <p class="step-foot"><b>常见缺陷：</b>汇流排虚焊、扭矩不足、滑牙<br /><b>要点：</b>扭矩必须 100% 记录并可追溯到单颗螺栓——这是审厂必查项，也是售后台账的唯一凭据。</p>
+      </article>
+
+      <article class="step-card reveal">
+        <header><span class="step-no">21</span><h3>气密、绝缘与 EOL<em>EOL TEST</em></h3></header>
+        <dl class="kv">
+          <dt>典型设备</dt><dd>气密测试台 / 绝缘耐压仪 / EOL 工装</dd>
+          <dt>气密</dt><dd>压降 ≤ 50–100 Pa（IP67）</dd>
+          <dt>绝缘</dt><dd>≥ 20 MΩ（1000 V）</dd>
+          <dt>BMS</dt><dd>通讯与采样精度全检</dd>
+        </dl>
+        <p class="step-foot"><b>常见缺陷：</b>气密泄漏、绝缘不良、BMS 通讯异常<br /><b>要点：</b>EOL 是最后一道门，四项（气密、绝缘、通讯、功能）缺一不可，且数据必须进 MES 与电池护照。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 参数速查 ============ -->
+  <section class="block" id="params">
+    <h2>参数速查</h2>
+    <p class="lead">把散落在各工序里的关键数值集中到一张表。带 <span style="color:var(--amber)">⚠</span> 的是最容易在技术协议里被含糊过去的项，签之前一定要落到具体数值和检测方法。</p>
+
+    <div class="chip-row" style="margin-bottom:16px">
+      <button class="chip is-on" data-filter="params" data-value="all">全部</button>
+      <button class="chip" data-filter="params" data-value="极片">极片与材料</button>
+      <button class="chip" data-filter="params" data-value="环境">环境与水分</button>
+      <button class="chip" data-filter="params" data-value="张力">张力与速度</button>
+      <button class="chip" data-filter="params" data-value="电气">电气与检测</button>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data" data-rows="params">
+        <thead>
+          <tr><th>参数</th><th>典型区间</th><th>归属工序</th><th>为什么卡这个数</th></tr>
+        </thead>
+        <tbody>
+          <tr data-tag="极片"><td>面密度偏差</td><td class="num">±1.0%–1.5%</td><td>涂布</td><td>直接决定容量一致性，超差后段无法靠分容补救</td></tr>
+          <tr data-tag="极片"><td>压实密度（正极）</td><td class="num">3.3–3.6 g/cm³</td><td>辊压</td><td>能量密度与浸润性的平衡点，越过上限析锂风险陡增</td></tr>
+          <tr data-tag="极片"><td>N/P 比</td><td class="num">1.05–1.15</td><td>设计 / 涂布</td><td>低于 1.0 必析锂，过高浪费能量密度</td></tr>
+          <tr data-tag="极片"><td>极片毛刺</td><td class="num">≤15 μm</td><td>分切 / 模切</td><td>刺穿隔膜即内短路，是安全事故的第一诱因</td></tr>
+          <tr data-tag="极片"><td>隔膜厚度</td><td class="num">7–16 μm</td><td>材料</td><td>每减 1 μm 换约 1% 能量密度，换的是安全余量</td></tr>
+          <tr data-tag="环境"><td>注液区露点</td><td class="num">≤ -40 ℃</td><td>注液</td><td>低于此值 HF 生成速率显著上升，腐蚀正极</td></tr>
+          <tr data-tag="环境"><td>电芯水分</td><td class="num">≤200 ppm</td><td>干燥 / 注液</td><td>水分是循环寿命的头号杀手，且不可逆</td></tr>
+          <tr data-tag="环境"><td>干燥房洁净度</td><td class="num">万级 → 千级</td><td>装配</td><td>金属异物受控，直接关系自放电率</td></tr>
+          <tr data-tag="环境"><td>车间温度</td><td class="num">23 ± 3 ℃</td><td>全线</td><td>温度漂移会让涂布厚度与焊接能量同步漂</td></tr>
+          <tr data-tag="张力"><td>涂布走带张力</td><td class="num">15–40 N</td><td>涂布</td><td>张力波动直接写进面密度曲线</td></tr>
+          <tr data-tag="张力"><td>卷绕张力</td><td class="num">5–20 N</td><td>卷绕</td><td>决定对齐度与电芯内应力分布</td></tr>
+          <tr data-tag="张力"><td>涂布线速度</td><td class="num">30–80 m/min</td><td>涂布</td><td>速度与烘箱长度共同决定干燥曲线，不是越快越好</td></tr>
+          <tr data-tag="电气"><td>化成电流</td><td class="num">0.02–0.1 C</td><td>化成</td><td>决定 SEI 致密度，前段电流越小膜越稳</td></tr>
+          <tr data-tag="电气"><td>分容电压精度</td><td class="num">±1 mV</td><td>分容</td><td>精度不够会把容量档位切乱，配组失败</td></tr>
+          <tr data-tag="电气"><td>DCIR 偏差</td><td class="num">±3%</td><td>测试</td><td>功率型电芯的配组核心指标</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="calc-note" style="margin-top:12px">完整 186 项参数表见《2026 锂电设备选型速查表 v2.1》附表 B。</p>
+  </section>
+
+  <!-- ============ 缺陷图谱 ============ -->
+  <section class="block" id="defects">
+    <h2>缺陷图谱</h2>
+    <p class="lead">48 类常见缺陷收 12 类高频的。按“现象 → 高发工序 → 主因 → 对策”排列，用来做产线异常的第一轮排查。</p>
+
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr><th>缺陷</th><th>高发工序</th><th>典型现象</th><th>主因</th><th>对策方向</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>厚边</td><td>涂布</td><td>极片两侧边缘面密度偏高</td><td>模头唇口间隙不均、浆料表面张力</td><td>修模 + 边缘削薄垫片</td></tr>
+          <tr><td>纵向条纹</td><td>涂布</td><td>沿走带方向的连续细线</td><td>浆料团聚、模头内异物、供料泵脉动</td><td>过滤精度 + 泵脉动抑制</td></tr>
+          <tr><td>掉料 / 脱粉</td><td>涂布 / 辊压</td><td>极片表面局部露箔</td><td>粘结剂分布不均、压实过度</td><td>调浆工艺 + 降线压力</td></tr>
+          <tr><td>断带</td><td>辊压 / 分切</td><td>极片在辊压或分切时断裂</td><td>边缘毛刺、张力突变、来料厚度公差大</td><td>边缘修整 + 张力闭环</td></tr>
+          <tr><td>极片褶皱</td><td>辊压 / 卷绕</td><td>表面斜向或横向波纹</td><td>辊面中高不匹配、张力不均</td><td>辊形修磨 + 分段张力</td></tr>
+          <tr><td>对齐超差</td><td>卷绕 / 叠片</td><td>正负极错位超出公差</td><td>张力波动、纠偏响应滞后</td><td>张力闭环 + 视觉在线检测</td></tr>
+          <tr><td>隔膜褶皱</td><td>叠片 / 入壳</td><td>隔膜局部折叠</td><td>隔膜张力过低、吸附不良</td><td>提张力 + 静电吸附优化</td></tr>
+          <tr><td>虚焊</td><td>焊接</td><td>拉力不足、接触电阻偏高</td><td>能量不足、表面污染、压力不均</td><td>DOE 定窗口 + 在线拉力抽检</td></tr>
+          <tr><td>漏液</td><td>封口</td><td>气密性检测不通过</td><td>封口夹杂、封边温度不足</td><td>封口区正压 + 温度曲线管控</td></tr>
+          <tr><td>胀气</td><td>化成</td><td>化成后电芯鼓胀</td><td>SEI 成膜产气未排出、水分超标</td><td>负压化成 + 水分管控</td></tr>
+          <tr><td>析锂</td><td>化成 / 使用</td><td>负极表面灰白色沉积</td><td>N/P 比偏低、低温快充、压实过度</td><td>设计复核 + 充电策略优化</td></tr>
+          <tr><td>自放电超标</td><td>老化</td><td>ΔOCV 异常下降</td><td>微短路、金属异物、隔膜刺穿</td><td>异物管控 + 毛刺管控</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark">Li</span>
+        <div>
+          <b>锂电笔记</b>
+          <p>老周，锂电工艺工程师，干了十二年。这里记的都是项目里真遇到过的事。</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>内容</h4>
+        <a href="knowledge.html#front">前段工艺</a>
+        <a href="knowledge.html#mid">中段装配</a>
+        <a href="knowledge.html#back">后段化成</a>
+        <a href="knowledge.html#defects">缺陷图谱</a>
+      </div>
+      <div class="footer-col">
+        <h4>工具</h4>
+        <a href="equipment.html#calc">产能测算器</a>
+        <a href="equipment.html#matrix">选型对照表</a>
+        <a href="knowledge.html#params">参数速查</a>
+        <a href="standards.html">标准与安全</a>
+      </div>
+      <div class="footer-col">
+        <h4>关于</h4>
+        <a href="index.html#about">关于本站</a>
+        <a href="#">投稿与纠错</a>
+        <a href="#">RSS 订阅</a>
+        <a href="#">免责与引用</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 锂电笔记 · 老周. 内容以 CC BY-NC-SA 4.0 授权，转载请先联系。</span>
+      <span>本站参数为行业公开区间与实践统计，具体项目以设备厂实测与产线验证为准。</span>
+    </div>
+  </div>
+</footer>
+
+<div class="search-overlay" role="dialog" aria-label="站内搜索">
+  <div class="search-box">
+    <div class="search-input">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" placeholder="搜索工序、参数、设备型号……" />
+      <span class="search-hint">ESC 关闭</span>
+    </div>
+    <div class="search-results"></div>
+  </div>
+</div>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>
