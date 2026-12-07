@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 290" width="400" height="290">
+  <defs>
+    <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="290" fill="#0b1420"/>
+  <rect width="400" height="290" fill="url(#g)"/>
+  <!-- die head -->
+  <path d="M120 40h120v56H120z" fill="none" stroke="#6fe0b4" stroke-width="2"/>
+  <path d="M132 96h96v10H132z" fill="#6fe0b4" fill-opacity=".22" stroke="#6fe0b4" stroke-width="1.4"/>
+  <!-- slurry feed -->
+  <path d="M162 8v32M198 8v32" stroke="#8fa3b8" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <circle cx="162" cy="10" r="3" fill="#6fe0b4"/><circle cx="198" cy="10" r="3" fill="#6fe0b4"/>
+  <!-- foil -->
+  <path d="M40 152h320" stroke="#dbe6f1" stroke-width="2.4"/>
+  <path d="M40 152h320" stroke="#dbe6f1" stroke-width=".6" stroke-dasharray="2 6" transform="translate(0 6)"/>
+  <!-- coating gap arrows -->
+  <path d="M180 106v30" stroke="#f0ad3c" stroke-width="1.4" marker-end="url(#a)"/>
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0l6 3-6 3z" fill="#f0ad3c"/></marker></defs>
+  <!-- oven -->
+  <path d="M212 128h150v22H212z" fill="none" stroke="#8fa3b8" stroke-width="1.4"/>
+  <path d="M228 132v14M252 132v14M276 132v14M300 132v14M324 132v14M348 132v14" stroke="#8fa3b8" stroke-opacity=".55"/>
+  <text x="228" y="182" fill="#6c8095" font-family="ui-monospace,Consolas,monospace" font-size="10">NMP 回收 · 露点 -40℃</text>
+  <!-- traverse motion -->
+  <path d="M60 236h280" stroke="#2b3d50" stroke-width="1"/>
+  <path d="M60 236h280" stroke="#6fe0b4" stroke-width="1" stroke-dasharray="8 184"/>
+  <text x="60" y="262" fill="#6c8095" font-family="ui-monospace,Consolas,monospace" font-size="10">面密度 ±1.0%</text>
+  <text x="300" y="262" fill="#6c8095" font-family="ui-monospace,Consolas,monospace" font-size="10">50 m/min</text>
+</svg>

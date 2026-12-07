@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>知识库 – 疑难解答 | 锂电笔记</title>
+<meta name="description" content="锂电产线高频问题速查：涂布面密度、辊压波浪边、分切毛刺、卷绕对齐、注液鼓胀、化成容量、分容档位、设备验收与安全合规。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230e9f6e'/><text x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='white' text-anchor='middle'>Li</text></svg>" />
+<link rel="stylesheet" href="assets/style.css" />
+<script>
+  try {
+    var t = localStorage.getItem("lifab-theme");
+    if (t) document.documentElement.setAttribute("data-theme", t);
+    else if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.setAttribute("data-theme", "dark");
+  } catch (e) {}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">Li</span>
+      <span class="brand-text"><strong>锂电笔记</strong><em>老周的个人博客</em></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="knowledge-base.html" class="active">知识库 – 疑难解答</a>
+      <a href="donate.html">捐赠 / 打赏</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-trigger" data-search-open aria-label="搜索">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span>搜索</span><span class="kbd">Ctrl K</span>
+      </button>
+      <button class="icon-btn" data-theme-toggle aria-label="切换深浅色">
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap page-head">
+  <div class="crumb"><a href="index.html">首页</a><span>/</span>知识库</div>
+  <h1>知识库 – 疑难解答</h1>
+  <p>评论区里被问得最多的问题，整理成可以直接查的答案。每条都是「先查什么 → 再查什么」的顺序，不是教科书式的原理。</p>
+  <div class="head-tags">
+    <a class="tag" href="#front">前段</a>
+    <a class="tag" href="#mid">中段</a>
+    <a class="tag" href="#back">后段</a>
+    <a class="tag" href="#equip">设备与验收</a>
+    <a class="tag" href="#safe">安全与合规</a>
+  </div>
+</div>
+
+<div class="wrap blog-main">
+  <div class="blog-layout">
+    <main>
+
+      <section class="qna-group" id="front">
+        <h2>前段 · 电极制造<em>FRONT-END</em></h2>
+        <p class="gp">匀浆、涂布、辊压、分切、模切</p>
+        <div class="qna">
+          <div class="q-item">
+            <h3>涂布面密度整体偏高 2%，从哪开始查？</h3>
+            <p>先确认是「整卷都高」还是「局部高」。整卷高基本是工艺参数问题：查供料泵流量标定、模头唇口间隙是否被浆料顶开、以及浆料固含量是否超上限。局部高看烘箱风压和背辊圆跳动。最容易被忽略的是浆料温度——夏天料温升 5℃，粘度掉一档，泵送量就上去了。</p>
+          </div>
+          <div class="q-item">
+            <h3>极片辊压后出现波浪边，是辊压机的问题吗？</h3>
+            <p>多数不是。先查来料：涂布边缘是否有厚边，分切后极片是否有荷叶边。来料边缘厚 3–5 μm，辊压就会把这些厚度差放大成波浪。如果来料没问题，再查辊面中高和两侧压力是否一致。</p>
+          </div>
+          <div class="q-item">
+            <h3>分切毛刺超标的三个高频原因？</h3>
+            <p>一、刀具重叠量不对（常见是偏小，0.1–0.3 mm 之间要按材料厚度调）；二、刀具超过研磨周期还在用；三、张力不足导致切口撕裂而不是剪切。先量重叠量，再看刀具用了多少米——按米数管，不要按天数管。</p>
+          </div>
+          <div class="q-item">
+            <h3>浆料放一晚上粘度涨了，还能用吗？</h3>
+            <p>看涨多少。正极浆料静置 12 小时粘度上浮 5%–10% 属正常，搅 20 分钟能回来。如果上浮超过 20%，说明分散不稳定或者溶剂挥发，勉强用会在涂布端出条纹。建议每批留样测静置后的粘度，作为配方稳定性的判据。</p>
+          </div>
+          <div class="q-item">
+            <h3>激光模切和五金模切到底怎么选？</h3>
+            <p>看两件事：换型频率和单规格产量。多规格小批量选激光（没有模具费，换型半小时），单规格大批量选五金模（单件成本低，但有 50–100 万次的模具寿命）。另外激光有热影响区，对高镍正极要评估熔珠和热损伤。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="qna-group" id="mid">
+        <h2>中段 · 电芯装配<em>MID-STAGE</em></h2>
+        <p class="gp">卷绕、叠片、入壳、焊接、干燥、注液、封口</p>
+        <div class="qna">
+          <div class="q-item">
+            <h3>卷绕对齐度时好时坏，怎么定位？</h3>
+            <p>先看规律：如果是整批偏差，查纠偏传感器的标定；如果是周期性波动，大概率是张力随卷径变化没做衰减补偿——卷到外圈张力变小，极片就松了。还有一种情况是极片本身的宽度公差大，CCD 每次找到的边缘位置不同。</p>
+          </div>
+          <div class="q-item">
+            <h3>顶盖焊漏率抽检合格，为什么客户还反馈漏液？</h3>
+            <p>因为漏率是抽检，漏液是 100% 的结果。焊接的失效往往集中在起弧和收弧段，抽检抽不到。建议三件事：首件必做金相、在线 100% 氦检或压降检、焊前清洁度（油污和粉尘是气孔的直接来源）纳入点检。</p>
+          </div>
+          <div class="q-item">
+            <h3>注液后电芯鼓胀，是化成的问题吗？</h3>
+            <p>先分清楚是「注液后就胀」还是「化成后才胀」。注液后就胀，查注液量过量、真空循环不足、电解液里有气体；化成后才胀，是 SEI 成膜产气没排出去，查负压化成参数和抽气次数。前者是注液工位的问题，后者才归化成。</p>
+          </div>
+          <div class="q-item">
+            <h3>叠片机节拍上不去，能直接提速吗？</h3>
+            <p>不能。叠片的瓶颈在「定位 + 张力」，单工位硬提速会直接掉精度。正确做法是多工位并行，或者上切叠一体减少物流等待。我见过把节拍从 0.5 s 提到 0.35 s 的机器，对齐度从 ±0.2 mm 掉到 ±0.35 mm，后段析锂率涨了一倍。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="qna-group" id="back">
+        <h2>后段 · 化成检测<em>BACK-END</em></h2>
+        <p class="gp">化成、分容、老化、测试、分选</p>
+        <div class="qna">
+          <div class="q-item">
+            <h3>化成后容量偏低但 OCV 正常，问题在哪？</h3>
+            <p>容量低而 OCV 正常，通常是「能充进去但放不出来」或者「有效活性锂少了」。先查分容的截止电压和电流设置是否有误；再查化成电流是否过大导致 SEI 过厚；最后考虑注液量不足或浸润不良。如果这三项都好，就看材料批次。</p>
+          </div>
+          <div class="q-item">
+            <h3>老化 7 天 K 值超标的电芯能返修吗？</h3>
+            <p>不能。K 值超标意味着微短路或金属异物，是内部结构问题，返修只能重做电芯。能做的只有两件事：追溯同批次的其他电芯，以及往前查分切毛刺和异物管控。别试图用「再充放一次」把它救回来，那只是把问题推迟到客户端。</p>
+          </div>
+          <div class="q-item">
+            <h3>分容档位是不是越细越好？</h3>
+            <p>不是。档位细会增加库存和配组难度，收益递减。一般按 PACK 的配组需求倒推：如果 BMS 能容忍 2% 的容量差，档差 1% 就够。真正该细的是自放电（K 值）和 DCIR，这两项才决定组包后的衰减一致性。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="qna-group" id="equip">
+        <h2>设备与验收<em>EQUIPMENT</em></h2>
+        <p class="gp">FAT / SAT、产能测算、合同条款</p>
+        <div class="qna">
+          <div class="q-item">
+            <h3>涂布机 FAT 应该盯哪几个数？</h3>
+            <p>四个：面密度 CPK（不是平均值）、连续 72 小时的面密度曲线、烘箱温均性、背辊圆跳动。前两个看能力，后两个看底子。另外一定要现场打表测背辊——五分钟的事，能省掉爬坡期三个月。</p>
+          </div>
+          <div class="q-item">
+            <h3>供应商说自己 CPK 1.33，怎么验证？</h3>
+            <p>要原始数据，不要汇总值。要求提供 ≥30 组、每组 ≥5 点的实测记录，自己算。同时确认测试条件：什么速度、什么浆料、连续跑了多久。很多 CPK 是在低速、新浆、跑 4 小时的条件下测出来的。</p>
+          </div>
+          <div class="q-item">
+            <h3>产能测算按 OEE 0.85 算，靠谱吗？</h3>
+            <p>分工序看。卷绕、叠片这类节拍稳定的工序可以到 0.85，涂布因为换卷和清洗只能到 0.75 左右，化成受限于通道周转。整线连乘下来 0.6–0.7 是常态。直接拿 0.85 算全线，台数会少 20%，爬坡时天天堵。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="qna-group" id="safe">
+        <h2>安全与合规<em>SAFETY</em></h2>
+        <p class="gp">露点、防爆、消防、标准</p>
+        <div class="qna">
+          <div class="q-item">
+            <h3>注液区露点做到 -40℃ 够不够？</h3>
+            <p>常规体系够，高镍和半固态建议 -45℃，硫化物全固态要到 -50℃ 或者上惰性气氛。但比数字更重要的是「稳定」和「暴露时间」——露点达标但门开一次就破功的干燥房，比露点 -35℃ 但稳定运行的更危险。</p>
+          </div>
+          <div class="q-item">
+            <h3>锂电厂房消防，干粉还是水？</h3>
+            <p>水。锂电池火灾的核心是「冷却」，不是「隔绝氧气」，干粉只能扑表面火，内部还在继续反应。规范上按 GB 50016 和 GB 51377 做分区，化成和老化区建议配极早期烟雾探测 + 自动灭火 + 大量水冷却，并设事故水池。</p>
+          </div>
+          <div class="q-item">
+            <h3>GB 38031 换版了，我的线要改吗？</h3>
+            <p>如果做动力电池，2026 年 7 月 1 日起按新版执行，热扩散从「5 分钟预警」改成「不起火、不爆炸」。这对电芯一致性和 PACK 隔热提出更高要求，产线上至少要复核：对齐度、毛刺、自放电三项的过程能力。详细清单我整理在「标准与安全」专题里。</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="callout" style="margin-top:36px">
+        <strong>没找到你要的答案？</strong>可以直接在任意文章下留言，或者发邮件到 <code>laozhou@example.com</code>。问得具体的我一般都会回，问「锂电怎么做」这种就……算了。
+      </div>
+
+    </main>
+
+    <aside class="sidebar">
+      <div class="side-card">
+        <h3>分类导航</h3>
+        <ul class="nav-list">
+          <li><a href="#front">前段 · 电极制造 <span class="n">5 问</span></a></li>
+          <li><a href="#mid">中段 · 电芯装配 <span class="n">4 问</span></a></li>
+          <li><a href="#back">后段 · 化成检测 <span class="n">3 问</span></a></li>
+          <li><a href="#equip">设备与验收 <span class="n">3 问</span></a></li>
+          <li><a href="#safe">安全与合规 <span class="n">3 问</span></a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h3>常被问到的</h3>
+        <ul class="side-list">
+          <li><a href="#front"><span class="rank hot">01</span><span>涂布面密度偏高怎么查</span></a></li>
+          <li><a href="#mid"><span class="rank hot">02</span><span>卷绕对齐度不稳定</span></a></li>
+          <li><a href="#back"><span class="rank">03</span><span>K 值超标能不能返修</span></a></li>
+          <li><a href="#equip"><span class="rank">04</span><span>FAT 该盯哪几个数</span></a></li>
+          <li><a href="#safe"><span class="rank">05</span><span>露点 -40℃ 够不够</span></a></li>
+        </ul>
+      </div>
+
+      <div class="side-card quick-cta">
+        <h3>工具</h3>
+        <p>输入产能、电芯规格和 OEE，直接算设备台数。</p>
+        <a class="btn btn-primary" href="equipment.html#calc" style="width:100%">打开产能测算器</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark">Li</span>
+        <div>
+          <b>锂电笔记</b>
+          <p>老周，锂电工艺工程师，干了十二年。做过前段涂布、跑过中段装配、也替甲方写过设备技术协议。这里记的都是项目里真遇到过的事。</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>分类</h4>
+        <a href="#">前段工艺</a>
+        <a href="#">中段装配</a>
+        <a href="#">后段化成</a>
+        <a href="#">设备选型</a>
+        <a href="#">踩坑记录</a>
+        <a href="#">随笔</a>
+      </div>
+      <div class="footer-col">
+        <h4>本站</h4>
+        <a href="knowledge-base.html">知识库 – 疑难解答</a>
+        <a href="donate.html">捐赠 / 打赏</a>
+        <a href="index.html#about">关于我</a>
+        <a href="#">引用与免责</a>
+      </div>
+      <div class="footer-col">
+        <h4>工具</h4>
+        <a href="equipment.html#calc">产能测算器</a>
+        <a href="equipment.html#matrix">选型对照表</a>
+        <a href="knowledge.html#params">参数速查</a>
+        <a href="standards.html">标准与安全</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 锂电笔记 · 老周. 内容以 CC BY-NC-SA 4.0 授权，转载请先联系。</span>
+      <span>本站参数为行业公开区间与个人实践统计，具体项目请以设备厂实测与产线验证为准。</span>
+    </div>
+  </div>
+</footer>
+
+<div class="search-overlay" role="dialog" aria-label="站内搜索">
+  <div class="search-box">
+    <div class="search-input">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" placeholder="搜索工序、参数、设备……" />
+      <span class="search-hint">ESC 关闭</span>
+    </div>
+    <div class="search-results"></div>
+  </div>
+</div>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>

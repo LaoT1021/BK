@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>涂布机选型：面密度 ±1% 背后是 8 项参数在打架 | 锂电工坊 LiFab</title>
+<meta name="description" content="面密度精度不是模头一家的事。供料泵脉动、背辊圆跳动、张力波动、烘箱风压都会把它拖到 ±2.5%。给出一份能直接写进技术协议的 12 项指标清单与 FAT 验收方法。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230e9f6e'/><text x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='white' text-anchor='middle'>Li</text></svg>" />
+<link rel="stylesheet" href="assets/style.css" />
+<script>
+  try {
+    var t = localStorage.getItem("lifab-theme");
+    if (t) document.documentElement.setAttribute("data-theme", t);
+    else if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.setAttribute("data-theme", "dark");
+  } catch (e) {}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">Li</span>
+      <span class="brand-text"><strong>锂电笔记</strong><em>老周的个人博客</em></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="knowledge-base.html">知识库 – 疑难解答</a>
+      <a href="donate.html">捐赠 / 打赏</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-trigger" data-search-open aria-label="搜索">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span>搜索</span><span class="kbd">Ctrl K</span>
+      </button>
+      <button class="icon-btn" data-theme-toggle aria-label="切换深浅色">
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<article>
+  <div class="wrap article-head">
+    <div class="crumb"><a href="index.html">首页</a><span>/</span><a href="equipment.html">设备选型</a><span>/</span>涂布机</div>
+    <h1>涂布机选型：面密度 ±1% 背后是 8 项参数在打架</h1>
+    <div class="article-meta">
+      <span class="who"><span class="avatar">周</span>老周</span>
+      <i class="dot" style="width:3px;height:3px;border-radius:50%;background:var(--ink-4)"></i>
+      <time>2026 年 12 月 3 日</time>
+      <i class="dot" style="width:3px;height:3px;border-radius:50%;background:var(--ink-4)"></i>
+      <span>约 42 分钟阅读</span>
+      <span class="tag">涂布</span><span class="tag">挤压模头</span><span class="tag">面密度</span>
+    </div>
+  </div>
+
+  <div class="wrap article-layout">
+    <div class="prose">
+
+      <div class="lead-box">
+        <h4>先给结论</h4>
+        <p>买涂布机只看三件事：<strong>面密度 CPK、走带稳定性、烘箱温度均匀性</strong>。其余参数——速度、幅宽、自动化率——都是这三件的函数。</p>
+        <p>如果供应商只能给一个数，就要 CPK，不要标称精度。标称 ±1% 而实测 CPK 0.9 的机器，产线上比 ±1.5% / CPK 1.4 的机器难用得多。</p>
+      </div>
+
+      <h2 id="sec-why">一、面密度为什么是涂布的“总开关”</h2>
+      <p>面密度直接决定三件事：单体的容量、N/P 比的匹配、以及极片在辊压后的厚度分布。它不是一项“质量指标”，而是整条线的设计基准。</p>
+      <p>举个具体数：正极单面面密度按 <code>200 g/m²</code> 设计，偏差 ±1% 就是 ±2 g/m²。对应到 100 Ah 的电芯上，容量偏差约 ±1 Ah——这已经吃掉了分容档位的一半余量。如果偏差放大到 ±2.5%，后段要么加档位、要么降级出货，两条路都在亏钱。</p>
+      <p>更麻烦的是 N/P 比。负极的涂布量是按正极算出来的，正极偏厚 2%，负极没跟上，N/P 比就从 1.10 掉到 1.08 附近——单看还在区间内，但叠加低温快充就足够析锂。<strong>面密度偏差会偷偷改变电化学设计，而它在出厂检测里看不出来。</strong></p>
+
+      <div class="callout">
+        <strong>一句话记法：</strong>面密度定容量，压实密度定能量密度，毛刺定安全。前段三个数，各自管一件事，但只有面密度是可以被“上游参数”污染的。
+      </div>
+
+      <h2 id="sec-params">二、8 项参数，哪三项最容易被忽略</h2>
+      <p>面密度的实际波动是 8 个来源的叠加。前五项大家都会看，后三项经常被漏掉——而它们恰好是国产设备与进口设备拉开差距的地方。</p>
+
+      <figure>
+        <img src="assets/img/coating.svg" alt="挤压涂布与烘箱结构示意" />
+        <figcaption>挤压式涂布的基本结构：模头、背辊、烘箱三段干燥、NMP 回收。面密度在模头处成型，但在烘箱里被“定型”。</figcaption>
+      </figure>
+
+      <div class="table-wrap spec-table">
+        <div class="cap">表 1 · 面密度波动的 8 个来源</div>
+        <table class="data">
+          <thead><tr><th>来源</th><th>影响量级</th><th>是否容易被忽略</th><th>怎么控</th></tr></thead>
+          <tbody>
+            <tr><td>模头唇口间隙</td><td class="num">±0.8%</td><td>否，都会看</td><td>唇口调节螺栓分辨率 ≤1 μm</td></tr>
+            <tr><td>供料泵脉动</td><td class="num">±0.6%</td><td><span style="color:var(--amber)">是 · 高频盲区</span></td><td>螺杆泵 + 脉动阻尼器，脉动 ≤±0.5%</td></tr>
+            <tr><td>走带张力波动</td><td class="num">±0.5%</td><td>否</td><td>张力闭环，波动 ≤±2%</td></tr>
+            <tr><td>烘箱风压波动</td><td class="num">±0.4%</td><td><span style="color:var(--amber)">是 · 只影响边缘</span></td><td>分段独立送风，风压 ±5 Pa</td></tr>
+            <tr><td>走带纠偏</td><td class="num">±0.3%</td><td>否</td><td>纠偏精度 ±0.2 mm</td></tr>
+            <tr><td>背辊圆跳动</td><td class="num">±0.3%</td><td><span style="color:var(--amber)">是 · 周期性条纹</span></td><td>圆跳动 ≤2 μm，定期打表</td></tr>
+            <tr><td>浆料温度漂移</td><td class="num">±0.3%</td><td>否</td><td>浆料恒温 25±1 ℃</td></tr>
+            <tr><td>环境温湿度</td><td class="num">±0.2%</td><td>否</td><td>车间 23±3 ℃ / RH 30%±10%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>第一个盲区：供料泵的脉动</h3>
+      <p>模头是“被动”分配浆料的，它分配得准不准，取决于进去的浆料压力稳不稳。齿轮泵便宜、维护简单，但齿间容积的周期性变化会带来 <code>1%–2%</code> 的压力脉动，直接写成极片上等间距的横向条纹。</p>
+      <p>判断方法很简单：把涂布后的极片对着光看，如果条纹间距和泵的转速对得上，那就是泵的问题，不是模头。</p>
+
+      <h3>第二个盲区：背辊的圆跳动</h3>
+      <p>背辊是极片的“基准面”。它每转一圈，极片与模头的间隙就变一次，于是极片上出现周期等于背辊周长的厚度起伏。这种缺陷在静态调试时完全看不出来，一上速度就出现。</p>
+      <p><strong>签合同前要做的动作：让供应商在现场用千分表打一遍背辊圆跳动，读数的最大值不超过 2 μm 才继续谈。</strong>这个动作五分钟，能省掉爬坡期三个月。</p>
+
+      <h3>第三个盲区：烘箱的风压</h3>
+      <p>干燥过程中，极片表面的溶剂蒸发会在边缘形成“马兰戈尼流”，把浆料往中间推，造成边缘偏薄或偏厚。风速不均会让这个效应在不同幅宽位置表现不同。</p>
+      <p>所以烘箱要看的不是“几段”，而是每段的风压独立可控性，以及风嘴的横向均匀性（一般要求 ≤±5%）。</p>
+
+      <h2 id="sec-die">三、模头怎么比：三家主流挤压模头的口径</h2>
+      <p>挤压模头的差别不在“能不能做”，而在唇口的调节方式与热稳定性。下面这张表是我实际比价时用的口径，价格是 2026 年量级参考。</p>
+
+      <div class="table-wrap spec-table">
+        <div class="cap">表 2 · 挤压模头对比口径（单机配套价）</div>
+        <table class="data">
+          <thead><tr><th>维度</th><th>美国 EDI</th><th>日本三菱</th><th>国产（曼恩斯特等）</th></tr></thead>
+          <tbody>
+            <tr><td>唇口调节分辨率</td><td class="num">±0.5 μm</td><td class="num">±1 μm</td><td class="num">±2 μm</td></tr>
+            <tr><td>横向面密度均匀性</td><td class="num">±0.5%</td><td class="num">±0.8%</td><td class="num">±1.0%–1.5%</td></tr>
+            <tr><td>换型时间</td><td class="num">4–6 h</td><td class="num">4–8 h</td><td class="num">2–4 h</td></tr>
+            <tr><td>热稳定性（连续 8h）</td><td class="num">优</td><td class="num">优</td><td class="num">良，需恒温</td></tr>
+            <tr><td>备件与修磨周期</td><td class="num">8–12 周</td><td class="num">8–12 周</td><td class="num">2–3 周</td></tr>
+            <tr><td>价格量级</td><td class="num">100%</td><td class="num">80%–90%</td><td class="num">30%–50%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>这张表最该看的是最后一行和倒数第二行。<strong>国产模头的面密度均匀性确实差半档，但修磨周期短一个数量级</strong>——对于一年要换 3–4 次规格的产线，这个差价比精度差价值钱得多。</p>
+      <p>如果是储能大电芯、单规格大批量，精度优先，选进口模头；如果是动力多规格、换型频繁，国产模头 + 好泵 + 好背辊的组合，实际产出往往更好。</p>
+
+      <h2 id="sec-contract">四、把指标写进合同的 12 条</h2>
+      <p>以下 12 条可以直接抄进技术协议。每一条都必须是“可测、可判、有样本量”的，否则等于没写。</p>
+
+      <ol>
+        <li><strong>面密度 CPK ≥ 1.33</strong>，测试方法：连续 72 小时、每 100 m 取 1 点、共 ≥300 点。</li>
+        <li><strong>横向面密度均匀性 ≤ ±1.5%</strong>，取全幅宽 9 点。</li>
+        <li><strong>走带纠偏精度 ±0.2 mm</strong>，在最高速与最低速各测一次。</li>
+        <li><strong>张力波动 ≤ ±2%</strong>，含加减速段。</li>
+        <li><strong>烘箱温均性 ±2 ℃</strong>，空载与负载各测一次。</li>
+        <li><strong>烘箱风压波动 ≤ ±5 Pa</strong>，每段独立记录。</li>
+        <li><strong>背辊圆跳动 ≤ 2 μm</strong>，现场打表，写入 FAT 记录。</li>
+        <li><strong>供料泵脉动 ≤ ±0.5%</strong>，附泵厂测试报告。</li>
+        <li><strong>最高速 ≥ 60 m/min 且面密度不降级</strong>，不能“高速只保证跑得动”。</li>
+        <li><strong>换型时间 ≤ 4 小时</strong>，含模头、浆料管路、参数切换，现场计时。</li>
+        <li><strong>单位能耗 ≤ 约定值</strong>，烘箱按 kg 溶剂蒸发量折算，实测不认铭牌。</li>
+        <li><strong>MES 接口在 FAT 阶段跑通</strong>，数据回传延迟 ≤1 s，不能留到 SAT。</li>
+      </ol>
+
+      <div class="callout warn">
+        <strong>注意第 9 条。</strong>很多合同写“最高速度 80 m/min”，但验收时只在 40 m/min 下测面密度。结果是产线永远跑不到标称速度——因为一跑快，面密度就超差。速度必须和精度绑定验收。
+      </div>
+
+      <h2 id="sec-fat">五、FAT 现场怎么做</h2>
+      <p>去供应商现场验收，别只看演示。带三样东西：一卷自己的箔材、一桶自己的浆料、一张打印好的记录表。</p>
+      <ul>
+        <li><strong>先跑空载 4 小时</strong>，看温均性、风压、张力是否漂。空载就漂的机器，负载一定更差。</li>
+        <li><strong>再连续跑料 72 小时</strong>，中途不许停。这一条最难，但最能暴露问题——很多设备跑 8 小时完美，第 30 小时开始出条纹。</li>
+        <li><strong>每 100 m 取样称重</strong>，现场算 CPK，不要让供应商回去算。</li>
+        <li><strong>打表测背辊</strong>，五分钟，必做。</li>
+        <li><strong>模拟一次换型</strong>，计时。这是最容易被跳过、也最容易在量产时爆雷的一项。</li>
+      </ul>
+      <p>FAT 通过不等于结束。SAT 之后还要跑一个月的爬坡数据，把 CPK 和良率曲线拉出来对比合同值——这就是为什么尾款要绑定“连续三个月达标”。</p>
+
+      <h2 id="sec-pitfalls">六、踩过的坑</h2>
+      <p><strong>坑一：用平均面密度验收。</strong>平均值再准，波动大也没用。后段分容只看单只电芯，不看你的平均值。</p>
+      <p><strong>坑二：忽略浆料的批次差异。</strong>同一台机器，换一批浆料面密度就漂 0.5%。合同里要写“在约定浆料窗口内”的 CPK，同时要求设备具备在线面密度闭环。</p>
+      <p><strong>坑三：把烘箱当配角。</strong>烘箱占涂布机投资的三分之一，也是最耗能的部分。烘箱没选好，面密度合格但极片开裂、掉料，问题会推迟到辊压才暴露。</p>
+      <p><strong>坑四：只看单机不看连线。</strong>涂布机的上料是搅拌机、下料是辊压机。中间任何一段的节拍或张力不匹配，涂布机的精度都白买。</p>
+
+      <div class="dl-box">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
+        </span>
+        <div style="flex:1;min-width:200px">
+          <b>涂布机选型与验收模板.xlsx</b>
+          <small>含 12 条合同指标、CPK 计算表、FAT 记录表三个 sheet</small>
+        </div>
+        <button class="btn btn-light" data-copy="涂布机选型与验收模板.xlsx">复制文件名</button>
+      </div>
+
+      <h2 id="sec-calender">附录 A · 连带选型：辊压机怎么配</h2>
+      <p>涂布定面密度，辊压定压实密度。两台设备的选型必须一起做，因为辊压的线压力上限取决于涂布的来料厚度公差。</p>
+      <p>核心三个数：<strong>压实密度 3.3–3.6 g/cm³（正极）、厚度公差 ±2 μm、反弹率 ≤2%</strong>。压实密度的上限由材料体系决定，不是设备给的——设备只能决定“能不能稳定压到这个值”，不能决定“该压到多少”。</p>
+      <p>冷辊压够不够？如果目标是 3.4 g/cm³ 以下、且极片不断带，冷辊压足够。要上 3.5 以上，或者材料硬度高，就得考虑热辊压（辊温 60–120 ℃），因为热压能降低反弹、改善浸润。</p>
+      <p>辊面中高（crown）是最容易被忽略的参数。它决定横向压实是否均匀——中高给不对，极片中间密两边松，卷绕后内应力不均，循环寿命直接掉。</p>
+
+      <h2 id="sec-stack">附录 B · 连带选型：叠片还是卷绕</h2>
+      <p>这条选择在涂布之前就该定，因为它决定极片的模切尺寸与设备接口。</p>
+      <p><strong>卷绕</strong>：对齐度好控（±0.3–0.5 mm）、节拍快、设备便宜（250–600 万），但极片利用率低、内应力大、大尺寸方形电芯容易出现 S 形变形。<strong>叠片</strong>：能量密度高、内阻低、适合大电芯，但精度要求高（±0.2 mm）、设备贵（600–2000 万）、节拍慢。</p>
+      <p>三条路线的经验判断：<strong>4680 大圆柱</strong>看卷绕（或者是“卷绕+揉平”），<strong>方形铝壳储能</strong>看叠片（切叠一体），<strong>软包</strong>几乎全叠片。</p>
+      <p>真正的分水岭不是精度，是“换型时间”和“极片利用率”。多规格共线时，卷绕的换型只要 1–2 小时，叠片要 4–8 小时——这一项在年产能上的差别，往往比设备差价还大。</p>
+
+      <div class="related">
+        <h3>相关阅读</h3>
+        <div class="related-list">
+          <a href="knowledge.html#front">前段工艺全流程：匀浆 / 涂布 / 辊压 / 分切 / 模切<em>工艺知识库</em></a>
+          <a href="equipment.html#matrix">9 大工序选型对照表：指标、代表厂商与价格量级<em>设备选型</em></a>
+          <a href="equipment.html#calc">产能测算器：输入 GWh 直接算台数<em>工具</em></a>
+          <a href="knowledge.html#defects">缺陷图谱：厚边、条纹、掉料的根因排查<em>工艺知识库</em></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="prose-foot">
+      <div class="author-card">
+        <span class="author-avatar">周</span>
+        <div>
+          <b>老周</b>
+          <p>锂电工艺工程师，2014 年入行。做涂布段工艺四年，转产线规划六年，现在在一家电池厂做工艺负责人。文中数字都是行业公开区间加自己的实践统计，有不同意见欢迎在下面怼我。</p>
+        </div>
+      </div>
+
+      <section class="comments" id="comments">
+        <h2>讨论 <em>46 条</em></h2>
+        <ul class="comment-list">
+          <li class="comment">
+            <span class="av">杰</span>
+            <div>
+              <b>阿杰</b><time>2026-12-04 09:12</time>
+              <p>背辊圆跳动这条太真实了。我们那条线就是爬到第三个月才发现，条纹周期跟背辊周长一样，当时全组都在查模头。</p>
+              <a class="reply" href="#">回复</a>
+            </div>
+          </li>
+          <li class="comment">
+            <span class="av">周</span>
+            <div>
+              <b>老周</b><time>2026-12-04 10:40</time>
+              <p>横纹周期和辊子周长对得上，基本就锁定背辊了。补一句：打表要在热态下打，冷态 2 μm 热态可能变 4 μm。</p>
+              <a class="reply" href="#">回复</a>
+            </div>
+          </li>
+          <li class="comment">
+            <span class="av">王</span>
+            <div>
+              <b>产线老王</b><time>2026-12-05 21:08</time>
+              <p>请教下第 9 条，最高速和面密度绑定验收，实际操作里供应商会说「80 m/min 是机械速度，不是工艺速度」，这种怎么怼？</p>
+              <a class="reply" href="#">回复</a>
+            </div>
+          </li>
+          <li class="comment">
+            <span class="av">刘</span>
+            <div>
+              <b>电池小刘</b><time>2026-12-06 08:33</time>
+              <p>国产模头那段说到心里了。我们多规格产线，进口模头一次修磨等两个月，根本等不起。</p>
+              <a class="reply" href="#">回复</a>
+            </div>
+          </li>
+          <li class="comment">
+            <span class="av">?</span>
+            <div>
+              <b>匿名</b><time>2026-12-07 15:20</time>
+              <p>请问浆料温度对泵送量的影响有量化数据吗？我们夏天料温能到 38℃。</p>
+              <a class="reply" href="#">回复</a>
+            </div>
+          </li>
+        </ul>
+
+        <form class="comment-form" onsubmit="return false">
+          <textarea placeholder="说点什么…… 只讨论技术，不接受设备推销。"></textarea>
+          <div class="row">
+            <button class="btn btn-primary" type="submit">发表评论</button>
+            <span>留下邮箱可以收到回复通知（不会公开）</span>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <aside>
+      <div class="toc">
+        <h4>本文目录</h4>
+        <ol>
+          <li><a href="#sec-why">一、面密度为什么是总开关</a></li>
+          <li><a href="#sec-params">二、8 项参数里的三个盲区</a></li>
+          <li><a href="#sec-die">三、三家模头的对比口径</a></li>
+          <li><a href="#sec-contract">四、12 条合同指标</a></li>
+          <li><a href="#sec-fat">五、FAT 现场怎么做</a></li>
+          <li><a href="#sec-pitfalls">六、踩过的坑</a></li>
+          <li><a href="#sec-calender">附录 A · 辊压机怎么配</a></li>
+          <li><a href="#sec-stack">附录 B · 叠片还是卷绕</a></li>
+        </ol>
+        <div class="toc-foot">
+          本文数据为行业公开区间与实践统计。<br />引用请注明「锂电笔记 · 老周」。<br /><br />
+          <a href="#" style="color:var(--accent-ink)">↑ 回到顶部</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</article>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark">Li</span>
+        <div>
+          <b>锂电笔记</b>
+          <p>老周，锂电工艺工程师，干了十二年。做过前段涂布、跑过中段装配、也替甲方写过设备技术协议。这里记的都是项目里真遇到过的事。</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>分类</h4>
+        <a href="#">前段工艺</a>
+        <a href="#">中段装配</a>
+        <a href="#">后段化成</a>
+        <a href="#">设备选型</a>
+        <a href="#">踩坑记录</a>
+        <a href="#">随笔</a>
+      </div>
+      <div class="footer-col">
+        <h4>本站</h4>
+        <a href="knowledge-base.html">知识库 – 疑难解答</a>
+        <a href="donate.html">捐赠 / 打赏</a>
+        <a href="index.html#about">关于我</a>
+        <a href="#">引用与免责</a>
+      </div>
+      <div class="footer-col">
+        <h4>工具</h4>
+        <a href="equipment.html#calc">产能测算器</a>
+        <a href="equipment.html#matrix">选型对照表</a>
+        <a href="knowledge.html#params">参数速查</a>
+        <a href="standards.html">标准与安全</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 锂电笔记 · 老周. 内容以 CC BY-NC-SA 4.0 授权，转载请先联系。</span>
+      <span>本站参数为行业公开区间与实践统计，具体项目以设备厂实测与产线验证为准。</span>
+    </div>
+  </div>
+</footer>
+
+<div class="search-overlay" role="dialog" aria-label="站内搜索">
+  <div class="search-box">
+    <div class="search-input">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" placeholder="搜索工序、参数、设备型号……" />
+      <span class="search-hint">ESC 关闭</span>
+    </div>
+    <div class="search-results"></div>
+  </div>
+</div>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>

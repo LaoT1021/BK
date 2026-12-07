@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>捐赠 / 打赏 | 锂电笔记</title>
+<meta name="description" content="如果这里的内容帮到过你，可以请我喝杯咖啡。不捐也完全没关系，本站没有付费墙，也不会因为打赏改变写作口径。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230e9f6e'/><text x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='white' text-anchor='middle'>Li</text></svg>" />
+<link rel="stylesheet" href="assets/style.css" />
+<script>
+  try {
+    var t = localStorage.getItem("lifab-theme");
+    if (t) document.documentElement.setAttribute("data-theme", t);
+    else if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.setAttribute("data-theme", "dark");
+  } catch (e) {}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">Li</span>
+      <span class="brand-text"><strong>锂电笔记</strong><em>老周的个人博客</em></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="knowledge-base.html">知识库 – 疑难解答</a>
+      <a href="donate.html" class="active">捐赠 / 打赏</a>
+    </nav>
+    <div class="header-tools">
+      <button class="search-trigger" data-search-open aria-label="搜索">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span>搜索</span><span class="kbd">Ctrl K</span>
+      </button>
+      <button class="icon-btn" data-theme-toggle aria-label="切换深浅色">
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap page-head">
+  <div class="crumb"><a href="index.html">首页</a><span>/</span>捐赠 / 打赏</div>
+  <h1>请我喝杯咖啡</h1>
+  <p>这个博客没有广告、没有付费墙、没有软文。写作、查资料、画图、核对数字，都是下班之后干的。如果这里的内容帮你省下了一点时间，或者让你少踩了一个坑，可以随手打个赏。</p>
+</div>
+
+<div class="wrap blog-main">
+  <div class="blog-layout">
+    <main>
+
+      <div class="donate-grid">
+        <div class="donate-card">
+          <h3>微信</h3>
+          <p>金额随意，一杯美式或者一顿加班餐都行。</p>
+          <div class="qr-wrap">
+            <div class="qr" aria-label="微信收款码占位"></div>
+            <span>扫码打赏<br />（示例占位图，正式上线替换为真实收款码）</span>
+          </div>
+        </div>
+        <div class="donate-card">
+          <h3>支付宝</h3>
+          <p>备注可以写你关心的话题，我会优先写。</p>
+          <div class="qr-wrap">
+            <div class="qr" aria-label="支付宝收款码占位"></div>
+            <span>扫码打赏<br />（示例占位图，正式上线替换为真实收款码）</span>
+          </div>
+        </div>
+      </div>
+
+      <h2 style="font-size:18px;margin:40px 0 12px">不想花钱？这几件事更有用</h2>
+      <div class="qna">
+        <div class="q-item">
+          <h3>指出一个错误</h3>
+          <p>数字错了、结论过时了、某个设备商已经改行了——直接在那个页面留言。被采纳的会在更新日志里署名。</p>
+        </div>
+        <div class="q-item">
+          <h3>提供一个真实案例</h3>
+          <p>脱敏之后的产线数据、验收记录、失败复盘，是我最缺的东西。你可以只给区间和结论，我负责整理。</p>
+        </div>
+        <div class="q-item">
+          <h3>把它转给需要的人</h3>
+          <p>尤其是刚入行、正在被「面密度为什么稳不住」折磨的工艺工程师。他们比我更需要这些内容。</p>
+        </div>
+      </div>
+
+      <div class="callout warn" style="margin-top:34px">
+        <strong>几句实话：</strong>打赏不会改变我的写作口径，也不会让某家设备商出现在推荐位。设备厂想合作可以谈，但会在文中明确标注，而且我不接受「排名付费」。这一点和钱无关，和还能不能干这行有关。
+      </div>
+
+      <div class="author-card">
+        <span class="author-avatar">周</span>
+        <div>
+          <b>老周</b>
+          <p>锂电工艺工程师，2014 年入行。做涂布段工艺四年，转产线规划六年，现在在一家电池厂做工艺负责人。邮箱 <code>laozhou@example.com</code>，一般两天内回。</p>
+        </div>
+      </div>
+
+    </main>
+
+    <aside class="sidebar">
+      <div class="side-card">
+        <h3>这些钱花在哪</h3>
+        <ul class="links-list">
+          <li>服务器与域名（一年 600 左右）</li>
+          <li>标准文本购买（强制标准不便宜）</li>
+          <li>画图工具订阅</li>
+          <li>剩下的买咖啡，写东西得靠它</li>
+        </ul>
+      </div>
+      <div class="side-card">
+        <h3>近期文章</h3>
+        <ul class="side-list">
+          <li><a href="article.html"><span class="rank">01</span><span>涂布机选型：面密度 ±1% 背后是 8 项参数在打架</span></a></li>
+          <li><a href="article.html#sec-calender"><span class="rank">02</span><span>辊压机怎么选：压实密度与极片反弹</span></a></li>
+          <li><a href="article.html#sec-stack"><span class="rank">03</span><span>叠片还是卷绕：三条设备路线</span></a></li>
+          <li><a href="article.html"><span class="rank">04</span><span>注液与露点：-40℃ 只是入场券</span></a></li>
+        </ul>
+      </div>
+      <div class="side-card">
+        <h3>友情链接</h3>
+        <ul class="links-list">
+          <li><a href="#">高工锂电</a></li>
+          <li><a href="#">电池中国</a></li>
+          <li><a href="#">老李的工艺笔记</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark">Li</span>
+        <div>
+          <b>锂电笔记</b>
+          <p>老周，锂电工艺工程师，干了十二年。做过前段涂布、跑过中段装配、也替甲方写过设备技术协议。这里记的都是项目里真遇到过的事。</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>分类</h4>
+        <a href="#">前段工艺</a>
+        <a href="#">中段装配</a>
+        <a href="#">后段化成</a>
+        <a href="#">设备选型</a>
+        <a href="#">踩坑记录</a>
+        <a href="#">随笔</a>
+      </div>
+      <div class="footer-col">
+        <h4>本站</h4>
+        <a href="knowledge-base.html">知识库 – 疑难解答</a>
+        <a href="donate.html">捐赠 / 打赏</a>
+        <a href="index.html#about">关于我</a>
+        <a href="#">引用与免责</a>
+      </div>
+      <div class="footer-col">
+        <h4>工具</h4>
+        <a href="equipment.html#calc">产能测算器</a>
+        <a href="equipment.html#matrix">选型对照表</a>
+        <a href="knowledge.html#params">参数速查</a>
+        <a href="standards.html">标准与安全</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 锂电笔记 · 老周. 内容以 CC BY-NC-SA 4.0 授权，转载请先联系。</span>
+      <span>本站参数为行业公开区间与个人实践统计，具体项目请以设备厂实测与产线验证为准。</span>
+    </div>
+  </div>
+</footer>
+
+<div class="search-overlay" role="dialog" aria-label="站内搜索">
+  <div class="search-box">
+    <div class="search-input">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" placeholder="搜索工序、参数、设备……" />
+      <span class="search-hint">ESC 关闭</span>
+    </div>
+    <div class="search-results"></div>
+  </div>
+</div>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>

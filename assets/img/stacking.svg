@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 290" width="400" height="290">
+  <defs>
+    <pattern id="g2" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="290" fill="#0b1420"/>
+  <rect width="400" height="290" fill="url(#g2)"/>
+  <!-- stacked layers -->
+  <g>
+    <path d="M60 210h280v14H60z" fill="#dbe6f1" fill-opacity=".12" stroke="#dbe6f1" stroke-width="1.2"/>
+    <path d="M60 186h280v14H60z" fill="#6fe0b4" fill-opacity=".2" stroke="#6fe0b4" stroke-width="1.2"/>
+    <path d="M60 162h280v14H60z" fill="#dbe6f1" fill-opacity=".12" stroke="#dbe6f1" stroke-width="1.2"/>
+    <path d="M60 138h280v14H60z" fill="#6fe0b4" fill-opacity=".2" stroke="#6fe0b4" stroke-width="1.2"/>
+    <path d="M60 114h280v14H60z" fill="#dbe6f1" fill-opacity=".12" stroke="#dbe6f1" stroke-width="1.2"/>
+    <path d="M60 90h280v14H60z" fill="#6fe0b4" fill-opacity=".2" stroke="#6fe0b4" stroke-width="1.2"/>
+  </g>
+  <!-- alignment tolerance -->
+  <path d="M342 90v134" stroke="#f0ad3c" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <path d="M338 96h8M338 114h8M338 132h8M338 150h8M338 168h8M338 186h8M338 204h8M338 218h8" stroke="#f0ad3c" stroke-width="1"/>
+  <text x="352" y="160" fill="#f0ad3c" font-family="ui-monospace,Consolas,monospace" font-size="10" transform="rotate(90 352 160)">对齐度 ±0.3mm</text>
+  <!-- separator label -->
+  <path d="M60 66h280" stroke="#6c8095" stroke-width="1" stroke-dasharray="3 5"/>
+  <text x="60" y="58" fill="#6c8095" font-family="ui-monospace,Consolas,monospace" font-size="10">正极 / 隔膜 / 负极 交替叠片</text>
+  <text x="60" y="252" fill="#6c8095" font-family="ui-monospace,Consolas,monospace" font-size="10">Z 字形 · 切叠一体</text>
+  <text x="300" y="252" fill="#6fe0b4" font-family="ui-monospace,Consolas,monospace" font-size="10">节拍 0.4 s/片</text>
+</svg>

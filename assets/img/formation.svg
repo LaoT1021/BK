@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 290" width="400" height="290">
+  <defs>
+    <pattern id="g4" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fe0b4" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#6fe0b4" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="290" fill="#0b1420"/>
+  <rect width="400" height="290" fill="url(#g4)"/>
+  <!-- axes -->
+  <path d="M44 40v196h316" stroke="#3a4d61" stroke-width="1.4"/>
+  <text x="14" y="52" fill="#6c8095" font-family="ui-monospace,Consolas,monospace" font-size="10">V</text>
+  <text x="350" y="262" fill="#6c8095" font-family="ui-monospace,Consolas,monospace" font-size="10">t</text>
+  <!-- formation curve -->
+  <path d="M44 210 C 90 208, 110 150, 150 132 S 200 120, 240 108 S 300 92, 356 86"
+        fill="none" stroke="#6fe0b4" stroke-width="2.2"/>
+  <path d="M44 210 C 90 208, 110 150, 150 132 S 200 120, 240 108 S 300 92, 356 86 L356 236 L44 236 Z"
+        fill="url(#fill)" stroke="none"/>
+  <!-- steps -->
+  <path d="M120 236v-46M170 236v-30M250 236v-16" stroke="#2b3d50" stroke-width="1" stroke-dasharray="3 4"/>
+  <circle cx="120" cy="190" r="3.5" fill="#f0ad3c"/>
+  <circle cx="250" cy="220" r="3.5" fill="#f0ad3c"/>
+  <text x="60" y="284" fill="#6c8095" font-family="ui-monospace,Consolas,monospace" font-size="10">小电流预充 → 阶梯充电 → 老化搁置</text>
+  <!-- bin bars -->
+  <g transform="translate(286 30)">
+    <text x="0" y="0" fill="#6c8095" font-family="ui-monospace,Consolas,monospace" font-size="9">分容档位</text>
+  </g>
+  <g transform="translate(300 210)">
+    <rect x="0" y="-8" width="32" height="8" fill="#6fe0b4" fill-opacity=".8"/>
+    <rect x="0" y="2" width="44" height="8" fill="#6fe0b4" fill-opacity=".5"/>
+    <rect x="0" y="12" width="20" height="8" fill="#6fe0b4" fill-opacity=".25"/>
+  </g>
+</svg>
